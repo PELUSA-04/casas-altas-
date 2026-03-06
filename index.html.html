@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Casas Altas VGB -   | Villa Gral Belgrano </title>
+  <meta name="description" content="Descubrí un refugio de tranquilidad en Villa General Belgrano.
+
+Cabañas y casas diseñadas para disfrutar del descanso, la naturaleza y el encanto de las sierras de Córdoba, con todo el confort para una estadía inolvidable.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #395041;
+      --secondary: #16213e;
+      --accent: #0f3460;
+      --cta: #345042;
+      --cta-text: #ffffff;
+      --bg: #ffffff;
+      --bg-alt: #f8f9fa;
+      --text: #2d3748;
+      --text-light: #718096;
+      --radius: 12px;
+      --btn-radius: 8px;
+      --heading-font: 'Playfair Display', serif;
+      --body-font: 'Inter', sans-serif;
+      --container: 1280px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--body-font); background: var(--bg); color: var(--text); line-height: 1.6; }
+    h1,h2,h3,h4 { font-family: var(--heading-font); line-height: 1.2; }
+    img { display: block; width: 100%; }
+    a { text-decoration: none; color: inherit; }
+
+    /* CONTAINER GLOBAL */
+    .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 2rem; }
+
+    /* NAV */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: #63796a; backdrop-filter: blur(12px); height: 70px; }
+    .nav .container { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 2.5rem; }
+    .nav-logo { font-family: var(--heading-font); font-size: 1.3rem; font-weight: 700; color: #fff; white-space: nowrap; flex-shrink: 0; display: flex; align-items: center; gap: 0.6rem; }
+    .nav-logo img { height: 38px; width: auto; filter: brightness(0) invert(1); object-fit: contain; }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { color: rgba(255,255,255,0.8); font-size: 0.9rem; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: #fff; }
+
+    /* HERO */
+    .hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.7) 100%); }
+    .hero-content { position: relative; z-index: 2; color: #fff; padding: 0 1.5rem; width: 100%; max-width: var(--container); }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 0.6rem; background: var(--cta); color: var(--cta-text); padding: 0.9rem 2rem; border-radius: var(--btn-radius); font-weight: 700; font-size: 1rem; transition: transform .2s, box-shadow .2s; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.4); }
+    .scroll-indicator { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); z-index: 2; animation: bounce 2s infinite; }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+    /* SECTIONS */
+    section { padding: 6rem 0; }
+    section > .container { padding-left: 2rem; padding-right: 2rem; }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-tag { display: inline-block; color: var(--cta); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .section-header h2 { font-size: clamp(1.8rem, 4vw, 3rem); color: var(--text); margin-bottom: 1rem; }
+    .section-header p { color: var(--text-light); max-width: 600px; margin: 0 auto; font-size: 1.05rem; }
+    .bg-alt { background: var(--bg-alt); }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-text .tag { color: var(--cta); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; display: block; margin-bottom: 0.75rem; }
+    .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+    .stat-box { background: var(--bg-alt); padding: 1.25rem; border-radius: var(--radius); text-align: center; }
+    .stat-num { font-family: var(--heading-font); font-size: 2rem; font-weight: 700; color: var(--cta); }
+    .stat-label { font-size: 0.8rem; color: var(--text-light); margin-top: 0.25rem; }
+    .about-image { border-radius: calc(var(--radius) * 2); overflow: hidden; }
+    .about-image img { width: 100%; height: 100%; object-fit: cover; object-position: center; aspect-ratio: 4/5; }
+    .btn-cta { display: inline-flex; align-items: center; gap: 0.6rem; background: var(--cta); color: var(--cta-text); padding: 0.85rem 1.75rem; border-radius: var(--btn-radius); font-weight: 700; transition: opacity .2s; margin-top: 1.5rem; }
+    .btn-cta:hover { opacity: 0.9; }
+
+    /* AMENITIES — flex wrap centrado */
+    .amenities-grid { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+    .amenity-item { text-align: center; width: calc((100% - 5rem) / 6); min-width: 100px; flex-shrink: 0; }
+    .amenity-item:not(.minimal) { background: var(--bg); border: 1px solid #e5e7eb; border-radius: var(--radius); padding: 1.25rem 1rem; transition: box-shadow .2s, border-color .2s; }
+    .amenity-item:not(.minimal):hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-color: var(--cta); }
+    .amenity-item.minimal { background: transparent; border: none; box-shadow: none; padding: 0.5rem; }
+    .amenity-label { font-size: 0.85rem; font-weight: 600; color: var(--text); display: block; }
+
+    /* GALLERY — 6 col dynamic grid, last row centered */
+    .gallery-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.75rem; justify-items: center; }
+    .gallery-item { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4/3; width: 100%; cursor: pointer; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .4s; }
+    .gallery-item:hover img { transform: scale(1.05); }
+
+    /* LIGHTBOX */
+    .lb-overlay { display: none; position: fixed; inset: 0; z-index: 99999; background: rgba(0,0,0,0.92); align-items: center; justify-content: center; }
+    .lb-overlay.open { display: flex; }
+    .lb-img-wrap { position: relative; max-width: 90vw; max-height: 90vh; display: flex; align-items: center; justify-content: center; }
+    .lb-img-wrap img { max-width: 90vw; max-height: 90vh; object-fit: contain; border-radius: 4px; display: block; user-select: none; }
+    .lb-close { position: fixed; top: 1.25rem; right: 1.5rem; background: rgba(255,255,255,0.15); border: none; color: #fff; font-size: 1.75rem; line-height: 1; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .2s; z-index: 2; }
+    .lb-close:hover { background: rgba(255,255,255,0.3); }
+    .lb-arrow { position: fixed; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.15); border: none; color: #fff; font-size: 1.5rem; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .2s; z-index: 2; }
+    .lb-arrow:hover { background: rgba(255,255,255,0.3); }
+    .lb-prev { left: 1rem; }
+    .lb-next { right: 1rem; }
+    .lb-counter { position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,0.6); font-size: 0.85rem; font-family: var(--body-font); }
+
+    /* REVIEWS CAROUSEL */
+    .reviews-carousel { position: relative; overflow: hidden; }
+    .reviews-track { display: flex; transition: transform 0.5s ease; }
+    .review-card { flex: 0 0 100%; padding: 2.5rem; background: transparent; border: none; border-radius: var(--radius); text-align: center; }
+    .review-stars { display: flex; gap: 2px; margin-bottom: 1rem; justify-content: center; }
+    .review-text { color: var(--text-light); font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.5rem; font-style: italic; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .review-author { display: flex; align-items: center; gap: 0.75rem; justify-content: center; }
+    .review-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1rem; flex-shrink: 0; }
+    .review-author span { font-weight: 600; font-size: 0.9rem; color: var(--text); }
+    .reviews-nav { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-top: 2rem; }
+    .reviews-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-light); opacity: 0.35; cursor: pointer; transition: all .3s; border: none; padding: 0; }
+    .reviews-dot.active { opacity: 1; background: var(--cta); width: 24px; border-radius: 4px; }
+    /* SPECIALTIES CARDS */
+    .especialidades-grid { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; }
+    .esp-card { flex: 0 1 440px; min-width: 180px; border-radius: var(--radius); overflow: hidden; background: var(--bg-alt); border: 1px solid rgba(0,0,0,0.06); display: flex; flex-direction: column; }
+    .esp-img-wrap { width: 100%; aspect-ratio: 4/5; overflow: hidden; }
+    .esp-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.4s; }
+    .esp-card:hover .esp-img-wrap img { transform: scale(1.05); }
+    .esp-body { padding: 1.25rem 1.25rem 1.5rem; text-align: center; }
+    .esp-title { font-family: var(--heading-font); font-size: 1.15rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem; }
+    .esp-desc { font-size: 0.9rem; color: var(--text-light); line-height: 1.7; }
+    /* INFO BOXES */
+    .info-boxes { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0; }
+    .info-box { padding: 1rem 1.5rem; background: var(--bg-alt); border-radius: var(--radius); font-size: 0.9rem; color: var(--text); font-weight: 500; flex: 1; min-width: 150px; }
+    /* OBRAS SOCIALES BAND */
+    .obras-band { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 4rem 2rem; }
+    .obras-band-title { color: #fff; font-size: clamp(1.2rem, 3vw, 1.8rem); font-weight: 700; margin-bottom: 2.5rem; position: relative; z-index: 2; max-width: 700px; }
+    .obras-logos { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; align-items: center; position: relative; z-index: 2; }
+    .obra-logo-wrap { width: 100px; height: 60px; display: flex; align-items: center; justify-content: center; }
+    .obra-logo-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; filter: brightness(0) invert(1); opacity: 0.85; }
+
+    /* CTA BAND */
+    .cta-band { background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); color: #fff; text-align: center; padding: 5rem 0; }
+    .cta-band h2 { font-size: clamp(1.8rem, 4vw, 3rem); margin-bottom: 1rem; }
+    .cta-band p { color: rgba(255,255,255,0.8); margin-bottom: 2rem; font-size: 1.05rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+    /* CONTACT */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .contact-info h2 { font-size: 2rem; margin-bottom: 0.75rem; }
+    .contact-info p { color: var(--text-light); margin-bottom: 2rem; }
+    .contact-item { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.5rem; }
+    .contact-icon { width: 44px; height: 44px; background: var(--bg-alt); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+    .contact-item-text strong { display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-light); margin-bottom: 0.2rem; }
+    .contact-item-text span { font-weight: 600; }
+    .wa-btn { display: inline-flex; align-items: center; gap: 0.75rem; background: #3d5040; color: #ffffff; padding: 1rem 2rem; border-radius: var(--btn-radius); font-weight: 700; font-size: 1rem; transition: opacity .2s; margin-top: 0; }
+    .wa-btn:hover { opacity: 0.9; }
+    .doctoralia-btn { display: inline-flex; align-items: center; gap: 0.75rem; background: #345042; color: #ffffff; padding: 1rem 2rem; border-radius: var(--btn-radius); font-weight: 700; font-size: 1rem; transition: opacity .2s; }
+    .doctoralia-btn:hover { opacity: 0.9; }
+    .contact-btns { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; }
+    @media (max-width: 580px) { .contact-btns { flex-direction: column; } }
+    .contact-pre-text { color: var(--text-light); font-size: 1rem; line-height: 1.6; margin-bottom: 0; margin-top: 1.5rem; }
+
+    /* FOOTER */
+    .footer { background: var(--primary); color: rgba(255,255,255,0.7); padding: 3rem 0; text-align: center; }
+    .footer-logo { font-family: var(--heading-font); font-size: 1.5rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem; }
+    .footer p { margin-bottom: 1.5rem; font-size: 0.9rem; }
+    .footer-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .footer-links a { color: rgba(255,255,255,0.6); font-size: 0.85rem; transition: color .2s; }
+    .footer-links a:hover { color: #fff; }
+    .footer-copy { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+
+    /* SOCIAL LINKS */
+    .social-links { display: flex; gap: 0.75rem; margin-top: 1.25rem; flex-wrap: wrap; }
+    .social-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: var(--btn-radius); background: #f8f9fa; color: #345042; transition: transform .2s, opacity .2s; border: 1px solid #e5e7eb; }
+    .social-btn:hover { transform: translateY(-2px); opacity: 0.85; }
+
+    /* WA FLOAT */
+    .wa-float { position: fixed; bottom: 1.75rem; right: 1.75rem; z-index: 9999; width: 58px; height: 58px; background:transparent;box-shadow:none;color:#395041; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(0,0,0,0.25); transition: transform .2s; }
+    .wa-float:hover { transform: scale(1.1); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .amenity-item { width: calc((100% - 2rem) / 3); }
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      section { padding: 4rem 0; }
+      .container { padding-left: 1.25rem; padding-right: 1.25rem; }
+    }
+    @media (max-width: 580px) {
+      .amenity-item { width: calc((100% - 1rem) / 2); }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="https://wa.me/5493546419303?text=Hola!%20Consulto%20sobre%20Casas%20Altas%20VGB." target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#395041"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+
+  <nav class="nav">
+    <div class="container">
+      <div class="nav-logo">
+        
+        <span>Casas Altas </span>
+      </div>
+      <div class="nav-links">
+        <a href="#nosotros">Nosotros</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#galeria">Galería</a>
+    
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/47df540c9_314330742.jpg" alt="Casas Altas VGB"></div>
+    <div class="hero-overlay"></div>
+    <div id="hero-content" class="hero-content">
+      
+      <h1 style="font-size:56px;text-align:center;font-weight:700;color:#ffffff;line-height:1.15;margin-bottom:41px;">Casas Altas VGB</h1>
+      <p style="font-size:16px;text-align:center;font-weight:400;color:rgba(255,255,255,0.85);line-height:1.6;max-width:650px;margin-left:auto;margin-right:auto;margin-bottom:40px;;margin-bottom:2.5rem;">Descubrí un refugio de tranquilidad en Villa General Belgrano.<br><br>Cabañas y casas diseñadas para disfrutar del descanso, la naturaleza y el encanto de las sierras de Córdoba, con todo el confort para una estadía inolvidable.</p>
+      <div class="hero-btns">
+        <a href="https://wa.me/5493546419303?text=Hola!%20Consulto%20sobre%20Casas%20Altas%20VGB." target="_blank" class="btn-primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Más Información</a>
+      </div>
+    </div>
+    <div class="scroll-indicator"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2"><path d="M7 10l5 5 5-5"/></svg></div>
+  </section>
+
+  
+  <!-- ESPECIALIDADES -->
+  <section id="especialidades" class="bg-alt">
+    <div class="container">
+      <div class="section-header"><span class="section-tag">ALOJAMIENTO</span><h2> </h2><p>diferentes opciones de alojamiento para adaptarse a cada tipo de viajero</p></div>
+      <div class="especialidades-grid"><div class="esp-card">
+      <div class="esp-img-wrap"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/60940b3f5_2.jpg" alt="Casa de una habitación" loading="lazy"></div>
+      <div class="esp-body">
+        <h3 class="esp-title">Casa de una habitación</h3>
+        <p class="esp-desc">42 m² | Ideal para parejas o familias pequeñas | Dormitorio con cama doble | Sofá cama adicional | Cocina equipada | Espacios cómodos y luminosos</p>
+      </div>
+    </div><div class="esp-card">
+      <div class="esp-img-wrap"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/b641c3ce9_22.jpg" alt="Casa de dos habitaciones" loading="lazy"></div>
+      <div class="esp-body">
+        <h3 class="esp-title">Casa de dos habitaciones</h3>
+        <p class="esp-desc">100 m² | Perfecta para familias o grupos | Dormitorio principal con cama doble | Habitaciones adicionales con camas individuales | Sofá cama extra | Amplios espacios para descansar y compartir</p>
+      </div>
+    </div></div>
+    </div>
+  </section>
+
+  <!-- NOSOTROS -->
+  <section id="nosotros">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <span class="tag"> </span>
+          <h2 style="font-size:36px;text-align:left;font-weight:700;color:#2d3748;line-height:1.2;margin-bottom:25px;">Conocenos</h2>
+          <p style="font-size:16px;text-align:left;font-weight:400;color:#718096;line-height:1.8;max-width:600px;margin-left:auto;margin-right:auto;margin-bottom:26px;">Ubicado en Villa General Belgrano, Casas Altas VGB es un espacio pensado para quienes buscan combinar descanso, naturaleza y comodidad en un entorno privilegiado.<br><br>Nuestro complejo ofrece casas amplias y totalmente equipadas, rodeadas por el paisaje serrano que caracteriza a la región. Cada alojamiento está diseñado para brindar privacidad, confort y una experiencia relajante, ideal tanto para escapadas en pareja como para vacaciones en familia.<br><br>Los huéspedes pueden disfrutar de espacios al aire libre, piscina, jardín y áreas de descanso que invitan a desconectar del ritmo cotidiano y conectarse con la tranquilidad de las sierras.<br><br>La atención personalizada y el cuidado de cada detalle hacen de Casas Altas VGB un lugar pensado para que cada visita se convierta en una experiencia memorable.</p>
+          
+          <a href="https://wa.me/5493546419303?text=Hola!%20Consulto%20sobre%20Casas%20Altas%20VGB." target="_blank" class="btn-cta"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Consultar disponibilidad</a>
+        </div>
+        <div class="about-image"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/cce8e52a5_85919389.jpg" alt="Casas Altas VGB"></div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  
+  <!-- SERVICIOS -->
+  <section id="servicios" class="bg-alt">
+    <div class="container">
+      <div class="section-header"><span class="section-tag">Nuestros Servicios</span><h2> </h2><p>Todo lo que necesitás para disfrutar una estadía cómoda y relajada.</p></div>
+      <div class="amenities-grid"><div class="amenity-item minimal"><span style="color:#667969;display:block;text-align:center;margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12h20M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0M7 12V5a2 2 0 014 0v1"/></svg></span><span class="amenity-label" style="font-size:14px;text-align:center;font-weight:600;color:#2d3748;line-height:1.4;margin-bottom:25px;">Piscina al aire libre</span></div><div class="amenity-item minimal"><span style="color:#667969;display:block;text-align:center;margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0114.08 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0M12 20h.01"/></svg></span><span class="amenity-label" style="font-size:14px;text-align:center;font-weight:600;color:#2d3748;line-height:1.4;margin-bottom:25px;">WiFi</span></div><div class="amenity-item minimal"><span style="color:#667969;display:block;text-align:center;margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span class="amenity-label" style="font-size:14px;text-align:center;font-weight:600;color:#2d3748;line-height:1.4;margin-bottom:25px;">Parking gratis</span></div><div class="amenity-item minimal"><span style="color:#667969;display:block;text-align:center;margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span class="amenity-label" style="font-size:14px;text-align:center;font-weight:600;color:#2d3748;line-height:1.4;margin-bottom:25px;">Cabañas con terraza</span></div><div class="amenity-item minimal"><span style="color:#667969;display:block;text-align:center;margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span class="amenity-label" style="font-size:14px;text-align:center;font-weight:600;color:#2d3748;line-height:1.4;margin-bottom:25px;">Vistas a la Montaña</span></div><div class="amenity-item minimal"><span style="color:#667969;display:block;text-align:center;margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span class="amenity-label" style="font-size:14px;text-align:center;font-weight:600;color:#2d3748;line-height:1.4;margin-bottom:25px;">Habitaciones familiares</span></div><div class="amenity-item minimal"><span style="color:#667969;display:block;text-align:center;margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span class="amenity-label" style="font-size:14px;text-align:center;font-weight:600;color:#2d3748;line-height:1.4;margin-bottom:25px;">Habitaciones sin humo</span></div><div class="amenity-item minimal"><span style="color:#667969;display:block;text-align:center;margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11h18M5 11V7a2 2 0 012-2h10a2 2 0 012 2v4M9 11v5m6-5v5M7 20h10"/></svg></span><span class="amenity-label" style="font-size:14px;text-align:center;font-weight:600;color:#2d3748;line-height:1.4;margin-bottom:25px;">Parrilla</span></div><div class="amenity-item minimal"><span style="color:#667969;display:block;text-align:center;margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22V12M12 12C12 7 7 4 3 6c2 3 5 5 9 6zM12 12c0-5 5-8 9-6-2 3-5 5-9 6z"/></svg></span><span class="amenity-label" style="font-size:14px;text-align:center;font-weight:600;color:#2d3748;line-height:1.4;margin-bottom:25px;">Jardín</span></div><div class="amenity-item minimal"><span style="color:#667969;display:block;text-align:center;margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span class="amenity-label" style="font-size:14px;text-align:center;font-weight:600;color:#2d3748;line-height:1.4;margin-bottom:25px;">Terraza</span></div><div class="amenity-item minimal"><span style="color:#667969;display:block;text-align:center;margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M6 8h.01M10 8h.01"/></svg></span><span class="amenity-label" style="font-size:14px;text-align:center;font-weight:600;color:#2d3748;line-height:1.4;margin-bottom:25px;">Cocina equipada</span></div></div>
+    </div>
+  </section>
+
+  <section id="parallax-0" style="position:relative;height:45vh;background-image:url('https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/5b66a71e2_villa-general-belgrano-cordoba.jpg');background-size:cover;background-position:center;background-attachment:fixed;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+  <div style="position:absolute;inset:0;background:rgba(0,0,0,0.4);"></div>
+  <div style="position:relative;z-index:2;font-size:20px;color:#ffffff;text-align:center;font-weight:600;max-width:700px;margin:0 auto;padding:0 1.5rem;">Momentos que hacen especial cada estadía</div>
+</section>
+
+  
+  <!-- GALERÍA -->
+  <section id="galeria">
+    <div class="container">
+      <div class="section-header"><span class="section-tag"> </span><h2>Nuestro Espacio</h2></div>
+      <div class="gallery-grid"><div class="gallery-item" onclick="lbOpen(0)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/47df540c9_314330742.jpg" alt="Casas Altas VGB foto 1" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(1)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/cce8e52a5_85919389.jpg" alt="Casas Altas VGB foto 2" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(2)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/bcd58928e_227190338.jpg" alt="Casas Altas VGB foto 3" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(3)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/93e004b50_227190489.jpg" alt="Casas Altas VGB foto 4" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(4)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/ed22adb43_86450194.jpg" alt="Casas Altas VGB foto 5" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(5)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/8c5431b1b_314330765.jpg" alt="Casas Altas VGB foto 6" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(6)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/13a460f40_227197482.jpg" alt="Casas Altas VGB foto 7" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(7)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/00fe14303_281876821.jpg" alt="Casas Altas VGB foto 8" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(8)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/5b179aaf4_227188454.jpg" alt="Casas Altas VGB foto 9" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(9)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/41d9968b8_496141247.jpg" alt="Casas Altas VGB foto 10" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(10)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/35a39ab38_227161687.jpg" alt="Casas Altas VGB foto 11" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(11)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/27efea5d8_227187566.jpg" alt="Casas Altas VGB foto 12" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(12)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/fb6c0e220_86438415.jpg" alt="Casas Altas VGB foto 13" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(13)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/b736bfe2c_86438474.jpg" alt="Casas Altas VGB foto 14" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(14)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/ac7b0184c_86600219.jpg" alt="Casas Altas VGB foto 15" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(15)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/6497a32cc_225976295.jpg" alt="Casas Altas VGB foto 16" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(16)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/97996fd52_225976409.jpg" alt="Casas Altas VGB foto 17" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(17)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/d35c456da_86600223.jpg" alt="Casas Altas VGB foto 18" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(18)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/e8682cc3e_227163217.jpg" alt="Casas Altas VGB foto 19" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(19)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/d036f77ff_227163270.jpg" alt="Casas Altas VGB foto 20" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(20)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/dd0c8a984_227163358.jpg" alt="Casas Altas VGB foto 21" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(21)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/d84ce51c9_227188202.jpg" alt="Casas Altas VGB foto 22" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(22)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/fb5f67781_551493172.jpg" alt="Casas Altas VGB foto 23" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(23)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/6f19ff4ba_551493238.jpg" alt="Casas Altas VGB foto 24" loading="lazy"></div></div>
+    </div>
+  </section>
+
+  
+
+
+
+  
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="container">
+      <div class="section-header"><span class="section-tag">Contacto</span><h2> </h2><p>Estamos para ayudarte a organizar tu próxima estadía.</p></div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item"><div class="contact-icon">📍</div><div class="contact-item-text"><strong>Dirección</strong><span>Río Paraná 788</span><span style="display:block;color:var(--text-light);font-size:0.9em;margin-top:0.1rem;">Villa Gral Belgrano , Córdoba</span></div></div>
+          
+          
+          <p class="contact-pre-text">Consultá disponibilidad para tu próxima estadía</p>
+          <div class="contact-btns">
+            
+            <a href="https://wa.me/5493546419303?text=Hola!%20Consulto%20sobre%20Casas%20Altas%20VGB." target="_blank" rel="noopener" class="wa-btn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Reservar ahora</a>
+          </div>
+          
+          <div class="social-links">
+            <a href="https://www.instagram.com/casasaltasvgb/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            
+          </div>
+        </div>
+        <div><iframe src="https://maps.google.com/maps?q=R%C3%ADo%20Paran%C3%A1%20788%20Villa%20Gral%20Belgrano%20%20Argentina&output=embed" width="100%" height="380" style="border:0;border-radius:12px;display:block;" allowfullscreen loading="lazy"></iframe></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lb-overlay" id="lb" onclick="lbBgClose(event)">
+    <button class="lb-close" onclick="lbClose()" aria-label="Cerrar">✕</button>
+    <button class="lb-arrow lb-prev" onclick="lbNav(-1,event)" aria-label="Anterior">&#8249;</button>
+    <div class="lb-img-wrap"><img id="lb-img" src="" alt=""></div>
+    <button class="lb-arrow lb-next" onclick="lbNav(1,event)" aria-label="Siguiente">&#8250;</button>
+    <div class="lb-counter" id="lb-counter"></div>
+  </div>
+  <script>
+    (function(){
+      var imgs=["https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/47df540c9_314330742.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/cce8e52a5_85919389.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/bcd58928e_227190338.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/93e004b50_227190489.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/ed22adb43_86450194.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/8c5431b1b_314330765.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/13a460f40_227197482.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/00fe14303_281876821.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/5b179aaf4_227188454.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/41d9968b8_496141247.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/35a39ab38_227161687.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/27efea5d8_227187566.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/fb6c0e220_86438415.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/b736bfe2c_86438474.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/ac7b0184c_86600219.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/6497a32cc_225976295.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/97996fd52_225976409.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/d35c456da_86600223.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/e8682cc3e_227163217.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/d036f77ff_227163270.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/dd0c8a984_227163358.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/d84ce51c9_227188202.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/fb5f67781_551493172.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/6f19ff4ba_551493238.jpg"], cur=0, el=document.getElementById('lb'), img=document.getElementById('lb-img'), counter=document.getElementById('lb-counter');
+      function show(n){ cur=(n+imgs.length)%imgs.length; img.src=imgs[cur]; counter.textContent=(cur+1)+' / '+imgs.length; }
+      window.lbOpen=function(i){ show(i); el.classList.add('open'); document.body.style.overflow='hidden'; };
+      window.lbClose=function(){ el.classList.remove('open'); document.body.style.overflow=''; };
+      window.lbNav=function(d,e){ e&&e.stopPropagation(); show(cur+d); };
+      window.lbBgClose=function(e){ if(e.target===el) lbClose(); };
+      document.addEventListener('keydown',function(e){ if(!el.classList.contains('open')) return; if(e.key==='ArrowRight') show(cur+1); else if(e.key==='ArrowLeft') show(cur-1); else if(e.key==='Escape') lbClose(); });
+      // Swipe support
+      var sx=0;
+      el.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; },{passive:true});
+      el.addEventListener('touchend',function(e){ var dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>50){ show(cur+(dx<0?1:-1)); } },{passive:true});
+    })();
+  </script>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-logo">Casas Altas VGB</div>
+      <p>Río Paraná 788 · Villa Gral Belgrano  · Córdoba</p>
+      <div class="footer-links">
+        <a href="#nosotros">Nosotros</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#galeria">Galería</a>
+        <a href="#contacto">Contacto</a>
+        <a href="https://wa.me/5493546419303?text=Hola!%20Consulto%20sobre%20Casas%20Altas%20VGB." target="_blank">WhatsApp</a>
+      </div>
+      <p class="footer-copy">© 2026 Casas Altas VGB. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
